@@ -1,48 +1,121 @@
-import { View, Text, Button, StyleSheet, TextInput } from "react-native";
+import { View, Text, StyleSheet, TextInput, TouchableOpacity } from "react-native";
 import { useState } from "react";
+import { useRouter } from "expo-router";
 
-export default function Square(){
-    // พ.ทสี่เหลื่ยม = กว้าง * ยาว
-    // output    = input * input
-    // 50        = 5 * 10
-    const [width, setWidth] = useState(0)
-    const [lenght, setlenght] = useState(0)
-    const [area, setarea] = useState(0)
+export default function Triangle() {
+  const router = useRouter();
 
-    return(
-        <View style={styles.container}>
-            <Text style={styles.mainTitle}>คำนวณพื้นที่สี่เหลื่ยม</Text>
-            {/* <Button title="กลับหน้าแรก" /> */}
+  const [width, setWidth] = useState("");
+  const [height, setHeight] = useState("");
+  const [area, setArea] = useState(0);
 
-            <TextInput 
-            style={styles.textInput} 
-            placeholder="กรอกความกว้าง"
-            value={width.toString()}
-            onChangeText={(w) => setWidth(Number(w))}
-            />
+  function calculateArea() {
+    const w = parseFloat(width);
+    const h = parseFloat(height);
 
-            <TextInput style={styles.textInput} placeholder="กรอกความยาว"/>
+    if (!w || !h) {
+      setArea(0);
+      return;
+    }
 
-            <Button title="คำนวณ" />
-        </View>
-    )
+    setArea((w * h) / 2);
+  }
+
+  return (
+    <View style={styles.container}>
+      <Text style={styles.title}>คำนวณพื้นที่สามเหลี่ยม</Text>
+
+      <View style={styles.card}>
+        <Text style={styles.area}>พื้นที่ = {area.toFixed(2)} ตร.ซม.</Text>
+
+        <TextInput
+          style={styles.input}
+          placeholder="ความกว้าง (ซม.)"
+          keyboardType="numeric"
+          value={width}
+          onChangeText={setWidth}
+        />
+
+        <TextInput
+          style={styles.input}
+          placeholder="ความสูง (ซม.)"
+          keyboardType="numeric"
+          value={height}
+          onChangeText={setHeight}
+        />
+
+        <TouchableOpacity style={styles.button} onPress={calculateArea}>
+          <Text style={styles.buttonText}>คำนวณ</Text>
+        </TouchableOpacity>
+
+        <TouchableOpacity
+          style={[styles.button, styles.Green]}
+          onPress={() => router.push("/pound")}
+        >
+          <Text style={styles.buttonText}>ไปหน้าแปลงปอนด์</Text>
+        </TouchableOpacity>
+
+        <TouchableOpacity
+          style={[styles.button, styles.gray]}
+          onPress={() => router.push("/")}
+        >
+          <Text style={styles.buttonText}>กลับหน้าแรก</Text>
+        </TouchableOpacity>
+      </View>
+    </View>
+  );
 }
 
 const styles = StyleSheet.create({
-    container:{
-        flex: 1,
-        backgroundColor:"lightsalmon",
-        justifyContent: "center",
-        alignItems: "center",
-        gap: 20
-    },
-    mainTitle:{
-        fontSize:20,
-        fontWeight: "700"
-    },
-    textInput:{
-        borderWidth: 1,
-        width: "80%",
-        borderColor:"skyblue"
-    }
-})
+  container: {
+    flex: 1,
+    backgroundColor: "#F5F7FA",
+    justifyContent: "center",
+    alignItems: "center",
+  },
+  title: {
+    fontSize: 22,
+    fontWeight: "bold",
+    marginBottom: 20,
+  },
+  card: {
+    width: "90%",
+    backgroundColor: "#fff",
+    padding: 20,
+    borderRadius: 12,
+    elevation: 4,
+  },
+  result: {
+    fontSize: 16,
+    textAlign: "center",
+  },
+  area: {
+    fontSize: 18,
+    fontWeight: "bold",
+    textAlign: "center",
+    marginVertical: 10,
+    color: "#2E86C1",
+  },
+  input: {
+    borderWidth: 1,
+    borderColor: "#ccc",
+    borderRadius: 8,
+    padding: 10,
+    marginTop: 10,
+  },
+  button: {
+    backgroundColor: "#2E86C1",
+    padding: 12,
+    borderRadius: 8,
+    marginTop: 15,
+    alignItems: "center",
+  },
+  secondaryButton: {
+    backgroundColor: "#27AE60",
+  },
+  buttonText: {
+    color: "#fff",
+    fontSize: 16,
+    fontWeight: "600",
+  },
+});

@@ -13,7 +13,7 @@ export default function Triangle() {
     const w = parseFloat(width);
     const h = parseFloat(height);
 
-    if (!w || !h) {
+    if (isNaN(w) || isNaN(h)) {
       setArea(0);
       return;
     }
@@ -49,14 +49,14 @@ export default function Triangle() {
         </TouchableOpacity>
 
         <TouchableOpacity
-          style={[styles.button, styles.Green]}
+          style={[styles.button, styles.green]}
           onPress={() => router.push("/pound")}
         >
-          <Text style={styles.buttonText}>ไปหน้าแปลงปอนด์</Text>
+          <Text style={styles.buttonText}>ไปหน้า แปลงปอนด์เป็นกิโลกรัม</Text>
         </TouchableOpacity>
 
         <TouchableOpacity
-          style={[styles.button, styles.gray]}
+          style={[styles.button, styles.grey]}
           onPress={() => router.push("/")}
         >
           <Text style={styles.buttonText}>กลับหน้าแรก</Text>
@@ -85,10 +85,6 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     elevation: 4,
   },
-  result: {
-    fontSize: 16,
-    textAlign: "center",
-  },
   area: {
     fontSize: 18,
     fontWeight: "bold",
@@ -110,8 +106,11 @@ const styles = StyleSheet.create({
     marginTop: 15,
     alignItems: "center",
   },
-  secondaryButton: {
+  green: {
     backgroundColor: "#27AE60",
+  },
+  grey: {
+    backgroundColor: "#7F8C8D",
   },
   buttonText: {
     color: "#fff",

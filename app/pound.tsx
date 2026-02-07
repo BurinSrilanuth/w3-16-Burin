@@ -9,7 +9,13 @@ export default function PoundToKg() {
 
   function calKg() {
     const p = parseFloat(pound);
-    setKg(p ? p * 0.453592 : 0);
+
+    if (isNaN(p)) {
+      setKg(0);
+      return;
+    }
+
+    setKg(p * 0.453592);
   }
 
   return (
@@ -34,7 +40,7 @@ export default function PoundToKg() {
         </TouchableOpacity>
 
         <TouchableOpacity
-          style={[styles.button, styles.gray]}
+          style={[styles.button, styles.grey]}
           onPress={() => router.push("/")}
         >
           <Text style={styles.buttonText}>กลับหน้าแรก</Text>
@@ -45,48 +51,51 @@ export default function PoundToKg() {
 }
 
 const styles = StyleSheet.create({
-    container: {
-        flex: 1,
-        backgroundColor: "#F5F7FA",
-        justifyContent: "center",
-        alignItems: "center",
-    },
-    title: {
-        fontSize: 22,
-        fontWeight: "bold",
-        marginBottom: 20,
-    },
-    card: {
-        width: "90%",
-        backgroundColor: "#fff",
-        padding: 20,
-        borderRadius: 12,
-        elevation: 4,
-    },
-    result: {
-        fontSize: 18,
-        fontWeight: "600",
-        textAlign: "center",
-        marginBottom: 15,
-        color: "#2E86C1",
-    },
-    input: {
-        borderWidth: 1,
-        borderColor: "#ccc",
-        borderRadius: 8,
-        padding: 12,
-        marginBottom: 15,
-    },
-    button: {
-        backgroundColor: "#27AE60",
-        padding: 12,
-        borderRadius: 8,
-        alignItems: "center",
-    },
-    buttonText: {
-        color: "#fff",
-        fontSize: 16,
-        fontWeight: "600",
-    },
+  container: {
+    flex: 1,
+    backgroundColor: "#F5F7FA",
+    justifyContent: "center",
+    alignItems: "center",
+  },
+  title: {
+    fontSize: 22,
+    fontWeight: "bold",
+    marginBottom: 20,
+  },
+  card: {
+    width: "90%",
+    backgroundColor: "#fff",
+    padding: 20,
+    borderRadius: 12,
+    elevation: 4,
+  },
+  result: {
+    fontSize: 18,
+    fontWeight: "600",
+    textAlign: "center",
+    marginBottom: 15,
+    color: "#2E86C1",
+  },
+  input: {
+    borderWidth: 1,
+    borderColor: "#ccc",
+    borderRadius: 8,
+    padding: 12,
+    marginBottom: 15,
+  },
+  button: {
+    backgroundColor: "#27AE60",
+    padding: 12,
+    borderRadius: 8,
+    alignItems: "center",
+    marginTop: 10,
+  },
+  grey: {
+    backgroundColor: "#7F8C8D",
+  },
+  buttonText: {
+    color: "#fff",
+    fontSize: 16,
+    fontWeight: "600",
+  },
 });
-
